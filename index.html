@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>奇異果 DNA 實驗室 🥝🧬 高中生物互動版</title>
+  <!-- GitHub Pages 分享與行動裝置相容標籤 -->
+  <meta name="description" content="高中生物奇異果 DNA 粗萃取互動實驗室：含原理翻翻卡、8 選項防陷阱模擬實驗台，以及 20 題學測與分科測驗歷屆偵探挑戰。" />
+  <meta name="theme-color" content="#ecfccb" />
+  <meta property="og:title" content="奇異果 DNA 實驗室 🥝🧬 高中生物互動版" />
+  <meta property="og:description" content="動手分辨 DNA 萃取必要步驟與常見陷阱，挑戰 20 題高中生物學測／分科偵探題庫！" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥝</text></svg>" />
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入圓潤可愛的繁體中文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cute: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            kiwi: {
+              50: '#f7fee7',
+              100: '#ecfccb',
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16',
+              600: '#65a30d',
+              700: '#4d7c0f',
+            },
+            cream: '#fffdf7',
+            skysoft: '#e0f2fe',
+            sunsoft: '#fef9c3',
+            peachsoft: '#ffe4e6',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background-color: #eef5e3;
+      background-image: radial-gradient(#d9f99d 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      color: #364132;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* 手機優先 App 窄版容器 */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: #fffdf7;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 500px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-shell {
+        min-height: calc(100dvh - 32px);
+        border-radius: 32px;
+        border: 4px solid #d9f99d;
+        box-shadow: 0 20px 50px rgba(77, 124, 15, 0.14);
+        overflow: hidden;
+      }
+    }
+
+    /* 可愛卡片 */
+    .kawaii-card {
+      background: #ffffff;
+      border: 2.5px solid #ecfccb;
+      border-radius: 20px;
+      box-shadow: 0 5px 0 #ecfccb, 0 8px 16px rgba(132, 204, 22, 0.06);
+    }
+
+    .kawaii-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+    .kawaii-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* 翻翻卡 3D 效果 */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 實驗與介面動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes shakeBlender {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-3px, -1.5px) rotate(-2.5deg); }
+      50% { transform: translate(3px, 1.5px) rotate(2.5deg); }
+      75% { transform: translate(-2px, 1.5px) rotate(-1.5deg); }
+    }
+    .animate-blend {
+      animation: shakeBlender 0.22s linear infinite;
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateY(-22px) scale(1.1); opacity: 0; }
+    }
+    .animate-bubble {
+      animation: bubbleRise 2s ease-out infinite;
+    }
+
+    @keyframes bounceOff {
+      0% { transform: translate(0, 0) scale(0.9); opacity: 1; }
+      45% { transform: translate(18px, 10px) scale(1.08); opacity: 1; }
+      100% { transform: translate(-14px, -12px) scale(0.6); opacity: 0; }
+    }
+    .animate-bounce-off {
+      animation: bounceOff 1.3s ease-in-out infinite;
+    }
+
+    @keyframes shimmerCold {
+      0%, 100% { opacity: 0.45; transform: translateY(0); }
+      50% { opacity: 0.95; transform: translateY(-4px); }
+    }
+    .animate-cold {
+      animation: shimmerCold 1.9s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* 捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #bef264;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App 窄版主容器 -->
+  <div class="app-shell">
+
+    <!-- 精簡頂部列（約 48px） -->
+    <header class="sticky top-0 z-30 h-12 bg-white/95 backdrop-blur-md border-b-2 border-kiwi-100 px-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-kiwi-100 border-2 border-kiwi-300 flex items-center justify-center shrink-0" id="header-mascot"></div>
+        <div class="flex items-baseline gap-1.5">
+          <h1 class="text-sm font-black text-kiwi-700 leading-none tracking-tight">奇異果 DNA 實驗室</h1>
+          <span class="text-[10px] font-bold text-gray-400">高中生物版</span>
+        </div>
+      </div>
+
+      <!-- 音效開關按鈕 -->
+      <button onclick="toggleSound()" id="sound-toggle-btn" aria-label="切換音效" class="kawaii-btn w-8 h-8 rounded-xl bg-sunsoft border-2 border-amber-300 flex items-center justify-center text-sm shadow-sm">
+        🔊
+      </button>
+    </header>
+
+    <!-- 主內容捲動區（底部預留固定導覽列高度） -->
+    <main class="flex-1 overflow-y-auto px-3 pt-2.5 pb-20">
+
+      <!-- ========================================================= -->
+      <!-- 分頁 1：📖 原理小教室 -->
+      <!-- ========================================================= -->
+      <section id="section-classroom" class="hidden space-y-3 animate-pop">
+        <!-- 高中生物重點精要（可摺疊） -->
+        <div class="kawaii-card overflow-hidden">
+          <button type="button" onclick="toggleAccordion('theory-summary')" class="w-full px-3.5 py-3 bg-gradient-to-r from-kiwi-100/80 to-sunsoft/60 flex items-center justify-between text-left">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🧬</span>
+              <div>
+                <h2 class="text-sm font-black text-kiwi-800">奇異果 DNA 粗萃取・考前精要</h2>
+                <p class="text-[11px] font-bold text-gray-500">選材理由、粗萃取本質與 5 大步驟</p>
+              </div>
+            </div>
+            <span id="theory-summary-arrow" class="text-kiwi-700 font-black text-xs transition-transform">▼</span>
+          </button>
+          <div id="theory-summary" class="p-3.5 space-y-2 text-xs text-gray-700 leading-relaxed border-t border-kiwi-100">
+            <div class="bg-kiwi-50/70 rounded-xl p-2.5 border border-kiwi-200">
+              <span class="font-black text-kiwi-800">🥝 為何選奇異果？</span>
+              市售奇異果多為育種<b class="text-kiwi-700">多倍體</b>（單一細胞 DNA 含量高），且果肉細胞壁<b class="text-kiwi-700">軟薄易破壞</b>。
+            </div>
+            <div class="bg-skysoft/60 rounded-xl p-2.5 border border-sky-200">
+              <span class="font-black text-sky-900">🔬 為何叫「粗萃取」？</span>
+              簡易試劑無法去除細胞內所有雜質，析出物為<b class="text-sky-800">多條 DNA 纏繞</b>，且混雜粒線體／葉綠體 DNA、RNA、多醣與殘留蛋白質。
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 張互動翻翻卡 -->
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-black text-gray-600">🃏 5 大步驟互動翻翻卡（點擊翻面看考點）</h3>
+        </div>
+        <div id="flip-cards-list" class="space-y-2.5">
+          <!-- JS 動態渲染 -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 分頁 2：🧪 動手做實驗（按鍵置頂・一頁免滑動） -->
+      <!-- ========================================================= -->
+      <section id="section-lab" class="space-y-2 animate-pop">
+        <!-- 試劑操作區（置於燒杯與細胞上方，4×2 緊湊排布含陷阱與輔助項） -->
+        <div class="kawaii-card p-2 space-y-1.5 bg-white">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="step-progress-count" class="px-2 py-0.5 rounded-full bg-kiwi-100 text-kiwi-700 text-[11px] font-black shrink-0">0 步</span>
+              <div id="step-trail" class="flex items-center gap-0.5 text-[11px] font-bold text-gray-400 truncate">
+                <span>分辨必要步驟與陷阱！</span>
+              </div>
+            </div>
+            <button type="button" onclick="resetLab()" class="kawaii-btn px-2.5 py-1 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 text-[11px] font-black shrink-0">
+              ↺ 重來
+            </button>
+          </div>
+          <!-- 8 個隨機排序的試劑與操作按鍵（5 核心＋1 輔助＋2 陷阱） -->
+          <div id="tool-rack" class="grid grid-cols-4 gap-1.5">
+            <!-- JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 雙視窗即時模擬：左燒杯＋右微觀細胞 -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="kawaii-card p-2 bg-gradient-to-b from-white to-skysoft/30 flex flex-col items-center justify-between min-h-[146px] overflow-hidden">
+            <span class="text-[10px] font-black text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">🧪 實驗燒杯</span>
+            <div id="macro-svg-container" class="w-full flex items-center justify-center my-0.5"></div>
+            <span id="macro-status-badge" class="text-[10px] font-black text-gray-600 bg-white px-2 py-0.5 rounded-full border border-gray-200 text-center leading-tight">新鮮奇異果塊</span>
+          </div>
+
+          <div class="kawaii-card p-2 bg-gradient-to-b from-white to-kiwi-50/50 flex flex-col items-center justify-between min-h-[146px] overflow-hidden">
+            <span class="text-[10px] font-black text-kiwi-700 bg-kiwi-50 px-2 py-0.5 rounded-full border border-kiwi-200">🔬 微觀細胞</span>
+            <div id="micro-svg-container" class="w-full flex items-center justify-center my-0.5"></div>
+            <span id="micro-status-badge" class="text-[10px] font-black text-gray-600 bg-white px-2 py-0.5 rounded-full border border-gray-200 text-center leading-tight">完整植物細胞</span>
+          </div>
+        </div>
+
+        <!-- 奇異果博士精簡回饋卡 -->
+        <div class="kawaii-card p-2.5 bg-gradient-to-r from-sunsoft/60 via-white to-kiwi-50/60 flex items-center gap-2.5">
+          <div id="lab-mascot" class="w-11 h-11 shrink-0 animate-float"></div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center justify-between gap-1.5">
+              <span id="feedback-tag" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-kiwi-100 text-kiwi-700 shrink-0">準備開始</span>
+              <button id="quick-report-btn" type="button" onclick="openReportModal()" class="hidden kawaii-btn px-2 py-0.5 rounded-full bg-kiwi-500 text-white text-[10px] font-black shadow-sm">
+                📊 看報告
+              </button>
+            </div>
+            <p id="feedback-text" class="text-xs font-bold text-gray-700 leading-snug">8 個操作中混有陷阱與輔助步驟，請選出正確順序！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 分頁 3：🕵️ 偵探挑戰（高中學測／分科 20 題） -->
+      <!-- ========================================================= -->
+      <section id="section-detective" class="hidden space-y-3 animate-pop">
+        <!-- 頂部進度條 -->
+        <div class="kawaii-card p-3 bg-gradient-to-r from-peachsoft/50 via-white to-sunsoft/60 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <div id="detective-mascot" class="w-11 h-11 shrink-0"></div>
+            <div>
+              <h2 class="text-sm font-black text-gray-800">高中生物・實驗偵探挑戰</h2>
+              <p class="text-[11px] font-bold text-gray-500">學測／分科歷屆與進階 20 題</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0 bg-white px-2.5 py-1 rounded-xl border border-amber-200">
+            <div class="text-[10px] font-bold text-gray-400">作答進度</div>
+            <div id="quiz-progress-text" class="text-sm font-black text-kiwi-700">1 / 20</div>
+          </div>
+        </div>
+
+        <!-- 題目或成績單容器 -->
+        <div id="quiz-container">
+          <!-- JS 動態渲染 -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 固定底部導覽列（Bottom Tab Bar） -->
+    <nav style="padding-bottom: max(0.375rem, env(safe-area-inset-bottom));" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-white/95 backdrop-blur-md border-t-2 border-kiwi-100 px-3 pt-1.5 grid grid-cols-3 gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+      <button onclick="switchTab('classroom')" id="tab-btn-classroom" class="kawaii-btn flex flex-col items-center justify-center py-1 rounded-2xl transition-all">
+        <span class="text-lg leading-none">📖</span>
+        <span class="text-[11px] font-black mt-0.5">原理</span>
+      </button>
+
+      <button onclick="switchTab('lab')" id="tab-btn-lab" class="kawaii-btn flex flex-col items-center justify-center py-1 rounded-2xl transition-all">
+        <span class="text-lg leading-none">🧪</span>
+        <span class="text-[11px] font-black mt-0.5">實驗</span>
+      </button>
+
+      <button onclick="switchTab('detective')" id="tab-btn-detective" class="kawaii-btn relative flex flex-col items-center justify-center py-1 rounded-2xl transition-all">
+        <span id="nav-detective-badge" class="absolute top-0 right-3 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-black leading-none shadow-sm">0/20</span>
+        <span class="text-lg leading-none">🕵️</span>
+        <span class="text-[11px] font-black mt-0.5">偵探挑戰</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 實驗結果報告彈窗 (Modal) -->
+  <!-- ========================================================= -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-3.5">
+    <div class="kawaii-card bg-white w-full max-w-[420px] max-h-[88dvh] overflow-y-auto p-4 animate-pop relative">
+      <button onclick="closeReportModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 font-black text-gray-500 text-sm flex items-center justify-center">✕</button>
+
+      <div class="text-center space-y-1.5 mb-3.5">
+        <div id="report-mascot" class="w-20 h-20 mx-auto"></div>
+        <h3 id="report-title" class="text-lg font-black text-gray-800">實驗結果報告</h3>
+        <p id="report-subtitle" class="text-xs font-bold text-kiwi-600"></p>
+      </div>
+
+      <!-- 星等評分 -->
+      <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+        <div class="bg-kiwi-50 rounded-xl p-2.5 text-center border border-kiwi-200">
+          <div class="text-[11px] font-black text-gray-500 mb-0.5">DNA 萃取產量</div>
+          <div id="report-yield-stars" class="text-lg tracking-wider">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="bg-skysoft/70 rounded-xl p-2.5 text-center border border-sky-200">
+          <div class="text-[11px] font-black text-gray-500 mb-0.5">DNA 純度表現</div>
+          <div id="report-purity-stars" class="text-lg tracking-wider">⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+
+      <!-- 原因解析 -->
+      <div class="bg-sunsoft/60 rounded-xl p-3 border border-amber-200 mb-3.5">
+        <h4 class="font-black text-xs text-amber-900 mb-1">🔍 分子層級現象分析</h4>
+        <p id="report-analysis" class="text-xs text-gray-700 leading-relaxed font-medium"></p>
+      </div>
+
+      <!-- 你的順序 vs 標準順序 -->
+      <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <div class="bg-gray-50 rounded-xl p-2.5 border border-gray-200">
+          <h4 class="font-black text-[11px] text-gray-700 mb-1.5">📝 你的操作順序</h4>
+          <ol id="report-user-steps" class="space-y-1 text-[11px] font-bold text-gray-600"></ol>
+        </div>
+        <div class="bg-kiwi-50/80 rounded-xl p-2.5 border border-kiwi-200">
+          <h4 class="font-black text-[11px] text-kiwi-700 mb-1.5">🏆 標準流程</h4>
+          <ol class="space-y-1 text-[11px] font-bold text-kiwi-800">
+            <li>1. 🌪️ 果汁機攪碎</li>
+            <li>2. 🫧 加洗碗精</li>
+            <li>3. 🧂 5M 濃食鹽水</li>
+            <li>4. 🍍 加鳳梨汁</li>
+            <li>　 🥅 (可選)過濾果肉</li>
+            <li>5. 🧊 95% 冰酒精</li>
+          </ol>
+          <p class="mt-1.5 text-[10px] font-bold text-rose-600">※ 稀食鹽水、75% 酒精為陷阱</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeReportModal(); resetLab();" class="kawaii-btn py-2.5 rounded-xl bg-kiwi-500 hover:bg-kiwi-600 text-white font-black text-xs shadow-[0_3px_0_#4d7c0f]">
+          🔄 再做一次
+        </button>
+        <button onclick="closeReportModal(); switchTab('detective');" class="kawaii-btn py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-white font-black text-xs shadow-[0_3px_0_#b45309]">
+          🕵️ 偵探挑戰
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 溫和互動音效（Web Audio API，無須外部音檔）
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      if (btn) btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === 'blend') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.linearRampToValueAtTime(220, now + 0.15);
+          osc.frequency.linearRampToValueAtTime(120, now + 0.3);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'bubble') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (type === 'sparkle' || type === 'chill') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.22);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'snip') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(780, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.1);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.2);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        }
+      } catch (e) {
+        // 忽略自動播放限制錯誤
+      }
+    }
+
+    // =========================================================================
+    // 2. 可愛原創 SVG：奇異果博士＆5 大實驗試劑道具
+    // =========================================================================
+    function getMascotSVG(mood = 'happy') {
+      let eyes = `
+        <circle cx="38" cy="48" r="3.5" fill="#2E3A24"/>
+        <circle cx="62" cy="48" r="3.5" fill="#2E3A24"/>
+        <circle cx="39" cy="46.8" r="1.2" fill="#FFF"/>
+        <circle cx="63" cy="46.8" r="1.2" fill="#FFF"/>
+      `;
+      let mouth = `<path d="M44 58 Q50 64 56 58" stroke="#2E3A24" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+      let extra = '';
+
+      if (mood === 'excited') {
+        eyes = `
+          <path d="M33 49 Q38 43 43 49" stroke="#2E3A24" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M57 49 Q62 43 67 49" stroke="#2E3A24" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        `;
+        mouth = `<path d="M43 56 Q50 66 57 56 Z" fill="#FB7185" stroke="#2E3A24" stroke-width="2"/>`;
+      } else if (mood === 'surprised') {
+        mouth = `<circle cx="50" cy="60" r="4.5" fill="#FB7185" stroke="#2E3A24" stroke-width="2"/>`;
+      } else if (mood === 'worried') {
+        eyes = `
+          <path d="M34 45 L42 49 M42 45 L34 49" stroke="#2E3A24" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M58 45 L66 49 M66 45 L58 49" stroke="#2E3A24" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+        mouth = `<path d="M44 62 Q50 56 56 62" stroke="#2E3A24" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+      } else if (mood === 'cool') {
+        eyes = `
+          <rect x="29" y="42" width="18" height="11" rx="4" fill="#1E293B"/>
+          <rect x="53" y="42" width="18" height="11" rx="4" fill="#1E293B"/>
+          <line x1="47" y1="47" x2="53" y2="47" stroke="#1E293B" stroke-width="3"/>
+        `;
+        mouth = `<path d="M43 58 Q50 65 58 57" stroke="#2E3A24" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+      } else if (mood === 'detective') {
+        extra = `
+          <path d="M26 28 Q50 12 74 28 Z" fill="#D97706" stroke="#78350F" stroke-width="2.5"/>
+          <rect x="22" y="26" width="56" height="6" rx="3" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+          <circle cx="76" cy="64" r="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+          <line x1="82" y1="71" x2="90" y2="80" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+          <circle cx="50" cy="52" r="36" fill="#A16207" stroke="#713F12" stroke-width="3"/>
+          <circle cx="50" cy="52" r="30" fill="#A3E635"/>
+          <circle cx="50" cy="52" r="14" fill="#ECFCCB"/>
+          <circle cx="34" cy="36" r="1.8" fill="#365314"/>
+          <circle cx="66" cy="36" r="1.8" fill="#365314"/>
+          <circle cx="30" cy="64" r="1.8" fill="#365314"/>
+          <circle cx="70" cy="64" r="1.8" fill="#365314"/>
+          <ellipse cx="31" cy="56" rx="4.5" ry="2.8" fill="#FDA4AF" opacity="0.8"/>
+          <ellipse cx="69" cy="56" rx="4.5" ry="2.8" fill="#FDA4AF" opacity="0.8"/>
+          ${eyes}
+          ${mouth}
+          ${extra}
+        </svg>
+      `;
+    }
+
+    const TOOLS_DATA = [
+      {
+        id: 'blender',
+        order: 1,
+        isCore: true,
+        name: '果汁機攪碎',
+        shortName: '攪碎',
+        emoji: '🌪️',
+        purpose: '破壞細胞壁',
+        method: '以機械力切碎果肉與纖維素細胞壁',
+        examPoint: '植物細胞外層具堅硬的纖維素細胞壁，須先以物理機械力破壞；但不可過度高速攪打，以免強烈剪力扯斷長鏈 DNA。',
+        bgClass: 'bg-lime-50 border-lime-300',
+        svg: `<svg viewBox="0 0 48 48" class="w-7 h-7"><rect x="13" y="8" width="22" height="22" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/><path d="M15 20 L33 20 L33 28 L15 28 Z" fill="#A3E635"/><rect x="11" y="30" width="26" height="10" rx="4" fill="#84CC16" stroke="#4D7C0F" stroke-width="2.5"/><circle cx="24" cy="35" r="2.5" fill="#FEF08A"/></svg>`
+      },
+      {
+        id: 'detergent',
+        order: 2,
+        isCore: true,
+        name: '加入洗碗精',
+        shortName: '洗碗精',
+        emoji: '🫧',
+        purpose: '破壞細胞膜、核膜',
+        method: '兩性界面活性劑溶解磷脂雙層膜',
+        examPoint: '洗碗精為兩性界面活性劑（親水端＋親油端），可瓦解由脂質構成的細胞膜與核膜釋出染色質；攪拌須輕柔，避免泡沫與剪力斷裂 DNA。',
+        bgClass: 'bg-sky-50 border-sky-300',
+        svg: `<svg viewBox="0 0 48 48" class="w-7 h-7"><rect x="20" y="6" width="8" height="6" rx="2" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/><path d="M16 14 L32 14 L35 38 Q35 42 30 42 L18 42 Q13 42 13 38 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/><circle cx="24" cy="27" r="5" fill="#FFF" opacity="0.85"/></svg>`
+      },
+      {
+        id: 'salt',
+        order: 3,
+        isCore: true,
+        name: '5M 濃食鹽水',
+        shortName: '5M濃食鹽水',
+        emoji: '🧂',
+        purpose: '使 DNA 與蛋白質分離',
+        method: '高濃度 Na⁺ 屏蔽電荷並使 DNA 鹽溶',
+        examPoint: '高濃度 Na⁺ 可中和 DNA 磷酸根負電荷，削弱 DNA 與帶正電組蛋白的靜電引力使其分離並溶於水。注意：DNA 在 0.14M 生理食鹽水中溶解度最低會沉澱！',
+        bgClass: 'bg-indigo-50 border-indigo-300',
+        svg: `<svg viewBox="0 0 48 48" class="w-7 h-7"><path d="M12 12 L36 12 L34 38 Q34 41 30 41 L18 41 Q14 41 14 38 Z" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5"/><text x="24" y="30" font-size="11" font-weight="900" fill="#3730A3" text-anchor="middle">5M</text></svg>`
+      },
+      {
+        id: 'pineapple',
+        order: 4,
+        isCore: true,
+        name: '新鮮鳳梨汁',
+        shortName: '鳳梨汁',
+        emoji: '🍍',
+        purpose: '分解蛋白質',
+        method: '鳳梨蛋白酶水解游離的雜質蛋白質',
+        examPoint: '新鮮鳳梨汁含蛋白質分解酵素（可用含木瓜酵素的嫩精取代），能水解游離蛋白質以減少雜質；不可用高溫殺菌的罐頭鳳梨汁，因酵素已變性失活。',
+        bgClass: 'bg-amber-50 border-amber-300',
+        svg: `<svg viewBox="0 0 48 48" class="w-7 h-7"><path d="M24 6 L20 14 L28 14 Z" fill="#65A30D"/><ellipse cx="24" cy="28" rx="11" ry="13" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/><path d="M17 23 L31 33 M31 23 L17 33" stroke="#CA8A04" stroke-width="1.8"/></svg>`
+      },
+      {
+        id: 'alcohol',
+        order: 5,
+        isCore: true,
+        name: '95% 冰酒精',
+        shortName: '95%冰酒精',
+        emoji: '🧊',
+        purpose: '使 DNA 凝聚析出',
+        method: '緩慢沿壁加入形成分層，析出絲狀 DNA',
+        examPoint: 'DNA 不溶於酒精（非脫水反應！），95% 低溫酒精可進一步降低溶解度並抑制 DNase 活性，因酒精密度小於水會浮在上層，交界處即析出多條 DNA 纏繞的白色絲狀物。',
+        bgClass: 'bg-cyan-50 border-cyan-300',
+        svg: `<svg viewBox="0 0 48 48" class="w-7 h-7"><rect x="20" y="6" width="8" height="7" rx="1.5" fill="#94A3B8" stroke="#475569" stroke-width="2"/><rect x="14" y="13" width="20" height="28" rx="5" fill="#CFFAFE" stroke="#0891B2" stroke-width="2.5"/><text x="24" y="30" font-size="9" font-weight="900" fill="#155E75" text-anchor="middle">95%</text></svg>`
+      },
+      {
+        id: 'filter',
+        order: 0,
+        isCore: false,
+        name: '紗布過濾果肉',
+        shortName: '過濾果肉',
+        emoji: '🥅',
+        purpose: '輔助去除果肉殘渣',
+        method: '待 DNA 釋出並溶解後過濾，取澄清濾液',
+        examPoint: '實務上常在破壁、破膜與鹽溶後以紗布過濾果肉殘渣，但若太早過濾或在 0.14M 食鹽水後過濾，DNA 會被留在濾渣中！',
+        bgClass: 'bg-emerald-50 border-emerald-300',
+        svg: `<svg viewBox="0 0 48 48" class="w-7 h-7"><path d="M10 12 L38 12 L27 28 L27 39 L21 39 L21 28 Z" fill="#D1FAE5" stroke="#059669" stroke-width="2.5" stroke-linejoin="round"/><line x1="14" y1="17" x2="34" y2="17" stroke="#10B981" stroke-width="2" stroke-dasharray="3 2"/></svg>`
+      },
+      {
+        id: 'diluteSalt',
+        order: 0,
+        isCore: false,
+        name: '稀釋食鹽水',
+        shortName: '稀食鹽水',
+        emoji: '💧',
+        purpose: '陷阱：0.14M 食鹽水',
+        method: 'DNA 在約 0.14M 食鹽水中溶解度最低',
+        examPoint: '陷阱！DNA 在 0.14M 稀釋食鹽水中溶解度最低反而會沉澱，若再過濾更會留在濾渣中流失。',
+        bgClass: 'bg-slate-50 border-slate-300',
+        svg: `<svg viewBox="0 0 48 48" class="w-7 h-7"><path d="M12 12 L36 12 L34 38 Q34 41 30 41 L18 41 Q14 41 14 38 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="2.5"/><text x="24" y="30" font-size="8.5" font-weight="900" fill="#475569" text-anchor="middle">0.14M</text></svg>`
+      },
+      {
+        id: 'alcohol75',
+        order: 0,
+        isCore: false,
+        name: '75% 室溫酒精',
+        shortName: '75%酒精',
+        emoji: '🧴',
+        purpose: '陷阱：含水量過高',
+        method: '75% 酒精多用於消毒，DNA 析出效果差',
+        examPoint: '陷阱！75% 酒精含水量高且未冰鎮，會讓大量 DNA 仍溶於水中，析出效果極差。',
+        bgClass: 'bg-rose-50 border-rose-300',
+        svg: `<svg viewBox="0 0 48 48" class="w-7 h-7"><rect x="20" y="6" width="8" height="7" rx="1.5" fill="#FDA4AF" stroke="#E11D48" stroke-width="2"/><rect x="14" y="13" width="20" height="28" rx="5" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.5"/><text x="24" y="30" font-size="9" font-weight="900" fill="#BE123C" text-anchor="middle">75%</text></svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 3. 分頁切換與原理小教室
+    // =========================================================================
+    function switchTab(tabName) {
+      playSound('click');
+      ['classroom', 'lab', 'detective'].forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.classList.add('bg-kiwi-100', 'text-kiwi-700');
+          btn.classList.remove('text-gray-400');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('bg-kiwi-100', 'text-kiwi-700');
+          btn.classList.add('text-gray-400');
+        }
+      });
+      // 切換分頁時回到頂部
+      document.querySelector('main').scrollTop = 0;
+    }
+
+    function toggleAccordion(id) {
+      playSound('click');
+      const el = document.getElementById(id);
+      const arrow = document.getElementById(`${id}-arrow`);
+      el.classList.toggle('hidden');
+      arrow.style.transform = el.classList.contains('hidden') ? 'rotate(-90deg)' : 'rotate(0deg)';
+    }
+
+    function renderClassroom() {
+      const list = document.getElementById('flip-cards-list');
+      if (!list) return;
+      list.innerHTML = TOOLS_DATA.filter(tool => tool.isCore).map(tool => `
+        <div class="flip-card h-[148px]" onclick="this.classList.toggle('flipped'); playSound('click');">
+          <div class="flip-card-inner">
+            <!-- 正面 -->
+            <div class="flip-card-front p-3.5 flex items-center gap-3.5 border-2 ${tool.bgClass} shadow-sm">
+              <div class="w-14 h-14 rounded-2xl bg-white/90 border border-gray-200 flex items-center justify-center shrink-0">
+                ${tool.svg}
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-white text-[10px] font-black text-kiwi-700 border border-kiwi-200 mb-1">步驟 ${tool.order}・${tool.purpose}</span>
+                <h4 class="font-black text-sm text-gray-800">${tool.name}</h4>
+                <p class="text-[11px] font-medium text-gray-500 mt-0.5">${tool.method}</p>
+              </div>
+              <span class="text-xs font-black text-gray-400 shrink-0">↻</span>
+            </div>
+            <!-- 背面 -->
+            <div class="flip-card-back p-3.5 bg-white border-2 border-kiwi-400 shadow-sm flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-black text-kiwi-700">📌 高中必考分子機制（步驟 ${tool.order}）</span>
+                <span class="text-[10px] font-bold text-gray-400">點此翻回</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed font-medium">${tool.examPoint}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. 動手做實驗（手機單手操作＋分子層級錯誤回饋）
+    // =========================================================================
+    let currentToolsOrder = [];
+    let labState = {};
+
+    function initLabState() {
+      labState = {
+        cellWallBroken: false,
+        membranesBroken: false,
+        membranesPartial: false,
+        dnaSeparated: false,
+        diluteSaltTrap: false,
+        filteredCleanly: false,
+        dnaLostInFilter: false,
+        proteinDigested: false,
+        proteinPartial: false,
+        alcoholAdded: false,
+        usedAlcohol75: false,
+        dnaDamaged: false,
+        blendCount: 0,
+        lastEffect: null,
+        stepsHistory: [],
+        mascotMood: 'happy',
+        feedbackTag: '準備開始',
+        feedbackTagColor: 'bg-kiwi-100 text-kiwi-700',
+        feedbackText: '8 個操作中混有陷阱與輔助步驟，請選出正確順序！'
+      };
+    }
+
+    function shuffleTools() {
+      currentToolsOrder = [...TOOLS_DATA].sort(() => Math.random() - 0.5);
+      renderToolRack();
+    }
+
+    const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+
+    function renderToolRack() {
+      const rack = document.getElementById('tool-rack');
+      rack.innerHTML = currentToolsOrder.map(tool => {
+        const firstIdx = labState.stepsHistory.findIndex(s => s.id === tool.id);
+        const used = firstIdx !== -1;
+        const badgeNum = used ? (CIRCLED_NUMS[firstIdx] || `${firstIdx + 1}`) : '';
+        return `
+          <button
+            type="button"
+            onclick="applyTool('${tool.id}')"
+            class="kawaii-btn relative px-1 py-1 rounded-xl border-2 ${tool.bgClass} flex flex-col items-center justify-center gap-0.5 text-center shadow-sm ${used ? 'ring-2 ring-kiwi-500 opacity-90' : ''}"
+          >
+            ${used ? `<span class="absolute -top-1.5 -right-1 px-1 rounded-full bg-kiwi-600 text-white text-[9px] font-black leading-tight shadow">${badgeNum}</span>` : ''}
+            ${tool.svg}
+            <span class="text-[10px] font-black text-gray-800 leading-tight truncate w-full">${tool.shortName}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function applyTool(toolId) {
+      const tool = TOOLS_DATA.find(t => t.id === toolId);
+      if (!tool) return;
+      labState.lastEffect = null;
+
+      if (labState.alcoholAdded) {
+        playSound('error');
+        labState.mascotMood = 'worried';
+        labState.feedbackTag = '實驗已結束';
+        labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+        labState.feedbackText = '已加酒精分層無法補救，請點上方「↺ 重來」再試！';
+        updateLabUI();
+        return;
+      }
+
+      // 若非攪碎且已重複點擊，給予簡短提示
+      if (toolId !== 'blender' && labState.stepsHistory.some(s => s.id === toolId)) {
+        playSound('click');
+        labState.mascotMood = 'happy';
+        labState.feedbackTag = '已加入過囉';
+        labState.feedbackTagColor = 'bg-sky-100 text-sky-700';
+        labState.feedbackText = `「${tool.shortName}」已經做過了，想想下一步該做什麼吧！`;
+        updateLabUI();
+        return;
+      }
+
+      labState.stepsHistory.push({ id: tool.id, shortName: tool.shortName, emoji: tool.emoji });
+
+      if (toolId === 'blender') {
+        playSound('blend');
+        labState.blendCount++;
+        labState.lastEffect = 'blend-shake';
+        if (labState.blendCount === 1) {
+          labState.cellWallBroken = true;
+          labState.mascotMood = 'excited';
+          labState.feedbackTag = '步驟正確';
+          labState.feedbackTagColor = 'bg-kiwi-100 text-kiwi-700';
+          labState.feedbackText = '✅ 細胞壁碎了！接下來要打開細胞膜和核膜。';
+        } else {
+          labState.dnaDamaged = true;
+          labState.mascotMood = 'surprised';
+          labState.feedbackTag = '攪打過頭';
+          labState.feedbackTagColor = 'bg-amber-100 text-amber-800';
+          labState.feedbackText = '⚠️ 重複攪打會扯斷長鏈 DNA，析出物會變細碎喔！';
+        }
+      } else if (toolId === 'detergent') {
+        if (!labState.cellWallBroken) {
+          playSound('error');
+          labState.membranesPartial = true;
+          labState.lastEffect = 'bounce-wall';
+          labState.mascotMood = 'surprised';
+          labState.feedbackTag = '順序錯誤';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 細胞壁還擋著！洗碗精進不去，先攪碎果肉喔。';
+        } else {
+          playSound('bubble');
+          labState.membranesBroken = true;
+          labState.mascotMood = 'excited';
+          labState.feedbackTag = '步驟正確';
+          labState.feedbackTagColor = 'bg-kiwi-100 text-kiwi-700';
+          labState.feedbackText = '✅ 脂雙層細胞膜與核膜溶解了，染色質成功釋出！';
+        }
+      } else if (toolId === 'diluteSalt') {
+        playSound('error');
+        if (!labState.cellWallBroken || !labState.membranesBroken) {
+          labState.lastEffect = 'blocked-salt';
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = '陷阱試劑';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 細胞膜還沒破，而且 0.14M 稀食鹽水會讓 DNA 沉澱喔！';
+        } else {
+          labState.diluteSaltTrap = true;
+          labState.dnaSeparated = false;
+          labState.mascotMood = 'surprised';
+          labState.feedbackTag = '0.14M 陷阱';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ DNA 在稀食鹽水中溶解度最低會沉澱！快用 5M 濃食鹽水補救。';
+        }
+      } else if (toolId === 'salt') {
+        if (!labState.cellWallBroken || !labState.membranesBroken) {
+          playSound('error');
+          labState.lastEffect = 'blocked-salt';
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = '順序錯誤';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 細胞膜還沒破，Na⁺ 進不去細胞核！';
+        } else if (labState.dnaLostInFilter) {
+          playSound('error');
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = 'DNA 已流失';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 剛剛過濾時 DNA 已被留在濾渣裡，加濃食鹽水也救不回來了！';
+        } else if (labState.diluteSaltTrap) {
+          playSound('sparkle');
+          labState.diluteSaltTrap = false;
+          labState.dnaSeparated = true;
+          labState.mascotMood = 'excited';
+          labState.feedbackTag = '補救成功';
+          labState.feedbackTagColor = 'bg-kiwi-100 text-kiwi-700';
+          labState.feedbackText = '✅ 補救成功！5M 濃食鹽水拉高 Na⁺ 濃度，DNA 重新鹽溶分離！';
+        } else {
+          playSound('sparkle');
+          labState.dnaSeparated = true;
+          labState.mascotMood = 'excited';
+          labState.feedbackTag = '步驟正確';
+          labState.feedbackTagColor = 'bg-kiwi-100 text-kiwi-700';
+          labState.feedbackText = '✅ 5M Na⁺ 覆蓋 DNA，成功與蛋白質分離並溶於水！';
+        }
+      } else if (toolId === 'filter') {
+        if (!labState.cellWallBroken || !labState.membranesBroken) {
+          playSound('error');
+          labState.dnaLostInFilter = true;
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = '太早過濾';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 還沒破壁破膜就過濾！DNA 全跟著果肉留在紗布濾渣裡了！';
+        } else if (labState.diluteSaltTrap && !labState.dnaSeparated) {
+          playSound('error');
+          labState.dnaLostInFilter = true;
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = 'DNA 流失';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 慘了！DNA 在稀食鹽水裡沉澱，一過濾全留在紗布上啦！';
+        } else {
+          playSound('bubble');
+          labState.filteredCleanly = true;
+          labState.mascotMood = 'excited';
+          labState.feedbackTag = '輔助加分';
+          labState.feedbackTagColor = 'bg-emerald-100 text-emerald-700';
+          labState.feedbackText = '✅ 過濾掉果肉殘渣，濾液更澄清！（非必選但能提升純度）';
+        }
+      } else if (toolId === 'pineapple') {
+        if (labState.dnaLostInFilter) {
+          playSound('error');
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = '濾液無 DNA';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '⚠️ 濾液中幾乎沒有 DNA 了，建議按「↺ 重來」喔！';
+        } else if (!labState.cellWallBroken || !labState.membranesBroken) {
+          playSound('error');
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = '順序錯誤';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 細胞膜還沒破，蛋白酶進不去分解蛋白質！';
+        } else if (!labState.dnaSeparated) {
+          playSound('error');
+          labState.proteinPartial = true;
+          labState.mascotMood = 'surprised';
+          labState.feedbackTag = '效率下降';
+          labState.feedbackTagColor = 'bg-amber-100 text-amber-800';
+          labState.feedbackText = '⚠️ DNA 還緊纏蛋白質，酵素分解效率變差囉！';
+        } else {
+          playSound('snip');
+          labState.proteinDigested = true;
+          labState.mascotMood = 'excited';
+          labState.feedbackTag = '步驟正確';
+          labState.feedbackTagColor = 'bg-kiwi-100 text-kiwi-700';
+          labState.feedbackText = '✅ 鳳梨蛋白酶分解了游離蛋白質，雜質大幅減少！';
+        }
+      } else if (toolId === 'alcohol75') {
+        labState.alcoholAdded = true;
+        labState.usedAlcohol75 = true;
+        playSound('error');
+        labState.mascotMood = 'worried';
+        labState.feedbackTag = '誤用 75% 酒精';
+        labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+        labState.feedbackText = '❌ 75% 酒精含水量高（多用來消毒），DNA 析出效果極差！應選 95% 冰酒精。';
+        setTimeout(() => {
+          if (labState.alcoholAdded) openReportModal();
+        }, 900);
+      } else if (toolId === 'alcohol') {
+        labState.alcoholAdded = true;
+        if (labState.dnaLostInFilter) {
+          playSound('error');
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = '萃取失敗';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 濾液裡沒有 DNA（被過濾丟掉了），交界處一片空白！';
+        } else if (!labState.cellWallBroken || !labState.membranesBroken) {
+          playSound('error');
+          labState.mascotMood = 'worried';
+          labState.feedbackTag = '萃取失敗';
+          labState.feedbackTagColor = 'bg-rose-100 text-rose-700';
+          labState.feedbackText = '❌ 太早加冰酒精！DNA 還沒釋放出來，幾乎看不到絲狀物。';
+        } else if (labState.diluteSaltTrap) {
+          playSound('error');
+          labState.mascotMood = 'surprised';
+          labState.feedbackTag = '產量極低';
+          labState.feedbackTagColor = 'bg-amber-100 text-amber-800';
+          labState.feedbackText = '⚠️ 誤用 0.14M 稀食鹽水導致 DNA 沉澱糾結，析出效果不佳！';
+        } else if (!labState.proteinDigested) {
+          playSound('chill');
+          labState.mascotMood = 'surprised';
+          labState.feedbackTag = '雜質偏多';
+          labState.feedbackTagColor = 'bg-amber-100 text-amber-800';
+          labState.feedbackText = '⚠️ 蛋白質沒分解完，交界處析出混濁雜質團塊！';
+        } else {
+          playSound('success');
+          labState.mascotMood = 'cool';
+          labState.feedbackTag = '萃取成功 🎉';
+          labState.feedbackTagColor = 'bg-kiwi-200 text-kiwi-800';
+          labState.feedbackText = labState.filteredCleanly
+            ? '🎉 滿分！過濾澄清＋標準 5 步驟，析出潔白絲狀 DNA！'
+            : '🎉 成功！交界處析出多條 DNA 纏繞的白色絲狀物！';
+        }
+        setTimeout(() => {
+          if (labState.alcoholAdded) openReportModal();
+        }, 900);
+      }
+
+      updateLabUI();
+    }
+
+    function resetLab() {
+      playSound('click');
+      initLabState();
+      shuffleTools();
+      updateLabUI();
+    }
+
+    function updateLabUI() {
+      renderToolRack();
+      document.getElementById('lab-mascot').innerHTML = getMascotSVG(labState.mascotMood);
+
+      const tagEl = document.getElementById('feedback-tag');
+      tagEl.textContent = labState.feedbackTag;
+      tagEl.className = `text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${labState.feedbackTagColor}`;
+      document.getElementById('feedback-text').textContent = labState.feedbackText;
+
+      // 顯示／隱藏「看結果」快捷鈕
+      const reportBtn = document.getElementById('quick-report-btn');
+      if (labState.alcoholAdded) reportBtn.classList.remove('hidden');
+      else reportBtn.classList.add('hidden');
+
+      // 更新步驟數與軌跡圖示
+      document.getElementById('step-progress-count').textContent = `${labState.stepsHistory.length} 步`;
+      const trailEl = document.getElementById('step-trail');
+      if (labState.stepsHistory.length === 0) {
+        trailEl.innerHTML = '<span>分辨必要步驟與陷阱！</span>';
+      } else {
+        trailEl.innerHTML = labState.stepsHistory.map(s => `<span class="bg-kiwi-50 px-1 rounded">${s.emoji}</span>`).join('<span class="text-[9px]">›</span>');
+      }
+
+      renderMacroView();
+      renderMicroView();
+    }
+
+    function renderMacroView() {
+      const container = document.getElementById('macro-svg-container');
+      const badge = document.getElementById('macro-status-badge');
+
+      let statusText = '新鮮奇異果塊';
+      let contentSVG = '';
+
+      if (labState.dnaLostInFilter) {
+        statusText = '空濾液（DNA 留濾渣）';
+        contentSVG = `
+          <path d="M64 114 L136 114 L136 164 Q136 172 128 172 L72 172 Q64 172 64 164 Z" fill="#ECFCCB" opacity="0.7"/>
+        `;
+      } else if (!labState.cellWallBroken) {
+        contentSVG = `
+          <g>
+            <circle cx="88" cy="148" r="14" fill="#9CCC65" stroke="#558B2F" stroke-width="2"/>
+            <circle cx="115" cy="152" r="15" fill="#A3E635" stroke="#558B2F" stroke-width="2"/>
+            <circle cx="102" cy="134" r="13" fill="#84CC16" stroke="#558B2F" stroke-width="2"/>
+          </g>
+        `;
+      } else {
+        const liquidColor = labState.filteredCleanly ? '#ECFCCB' : (labState.proteinDigested ? '#D9F99D' : '#BEF264');
+        statusText = labState.filteredCleanly ? '澄清過濾液' : '奇異果均質果泥';
+        contentSVG = `
+          <path d="M64 110 L136 110 L136 164 Q136 172 128 172 L72 172 Q64 172 64 164 Z" fill="${liquidColor}" opacity="0.92"/>
+          ${labState.filteredCleanly ? '' : '<circle cx="82" cy="142" r="2.2" fill="#3E2723" opacity="0.6"/><circle cx="116" cy="152" r="2.2" fill="#3E2723" opacity="0.6"/>'}
+        `;
+      }
+
+      let bubblesSVG = '';
+      if (!labState.dnaLostInFilter && (labState.membranesBroken || labState.membranesPartial)) {
+        bubblesSVG = `
+          <circle cx="78" cy="108" r="5" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.5" class="animate-bubble"/>
+          <circle cx="100" cy="106" r="6" fill="#FCE7F3" stroke="#F472B6" stroke-width="1.5" class="animate-bubble"/>
+          <circle cx="120" cy="108" r="4.5" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.5" class="animate-bubble"/>
+        `;
+        if (!labState.filteredCleanly) {
+          statusText = labState.cellWallBroken ? '破膜泡泡果泥' : '泡泡浮在果塊表層';
+        }
+      }
+
+      let saltSVG = '';
+      if (!labState.dnaLostInFilter) {
+        if (labState.diluteSaltTrap) {
+          saltSVG = `<text x="100" y="138" font-size="10" font-weight="900" fill="#BE123C" text-anchor="middle">0.14M 沉澱</text>`;
+          statusText = '低鹽環境 DNA 沉澱';
+        } else if (labState.dnaSeparated) {
+          saltSVG = `<text x="100" y="136" font-size="11" font-weight="900" fill="#1D4ED8" text-anchor="middle">Na⁺ 鹽溶中</text>`;
+          statusText = labState.filteredCleanly ? '澄清鹽溶濾液' : 'DNA 溶於濃食鹽水';
+        }
+      }
+
+      if (!labState.dnaLostInFilter && labState.proteinDigested) {
+        statusText = labState.filteredCleanly ? '澄清無渣酵素液' : '淡黃澄清酵素液';
+      }
+
+      let alcoholSVG = '';
+      if (labState.alcoholAdded) {
+        let dnaLayer = '';
+        if (labState.dnaLostInFilter || !labState.cellWallBroken || !labState.membranesBroken) {
+          statusText = '無白色絲狀物析出';
+        } else if (labState.usedAlcohol75) {
+          statusText = '75% 酒精析出極微弱';
+          dnaLayer = `<path d="M84 108 Q100 105 116 108" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.7"/>`;
+        } else if (labState.diluteSaltTrap || !labState.proteinDigested) {
+          statusText = '交界處混濁雜質團塊';
+          dnaLayer = `<path d="M68 108 Q88 100 102 109 Q118 115 132 106" stroke="#D8B4FE" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+        } else {
+          statusText = labState.dnaDamaged ? '細碎絮狀 DNA 析出' : '✨ 白色絲狀 DNA 析出';
+          dnaLayer = `
+            <path d="M68 107 Q84 99 100 107 Q116 114 132 105" stroke="#FFFFFF" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <path d="M74 104 Q95 112 126 103" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+          `;
+        }
+        const topColor = labState.usedAlcohol75 ? '#FECDD3' : '#A5F3FC';
+        alcoholSVG = `
+          <rect x="64" y="62" width="72" height="46" fill="${topColor}" opacity="0.55"/>
+          ${labState.usedAlcohol75 ? '' : '<text x="142" y="76" font-size="13" class="animate-cold">❄️</text>'}
+          ${dnaLayer}
+        `;
+      }
+
+      badge.textContent = statusText;
+      const shakeClass = labState.lastEffect === 'blend-shake' ? 'animate-blend' : '';
+
+      container.innerHTML = `
+        <svg viewBox="0 0 200 190" class="w-24 h-24 ${shakeClass}">
+          <ellipse cx="100" cy="178" rx="44" ry="6" fill="#E2E8F0"/>
+          ${contentSVG}
+          ${alcoholSVG}
+          ${bubblesSVG}
+          ${saltSVG}
+          <path d="M58 40 L62 48 L62 164 Q62 174 72 174 L128 174 Q138 174 138 164 L138 48 L142 40" fill="none" stroke="#64748B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="66" y1="80" x2="78" y2="80" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="66" y1="115" x2="82" y2="115" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="66" y1="145" x2="78" y2="145" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function renderMicroView() {
+      const container = document.getElementById('micro-svg-container');
+      const badge = document.getElementById('micro-status-badge');
+      let microStatus = '完整植物細胞';
+
+      if (labState.dnaLostInFilter) {
+        badge.textContent = 'DNA 留在紗布濾渣中';
+        container.innerHTML = `
+          <svg viewBox="0 0 240 180" class="w-full max-w-[128px] h-24">
+            <rect x="20" y="20" width="200" height="140" rx="22" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="4" stroke-dasharray="10 8"/>
+            <text x="120" y="96" font-size="18" font-weight="900" fill="#E11D48" text-anchor="middle">濾液無 DNA</text>
+          </svg>
+        `;
+        return;
+      }
+
+      let cellWallSVG = !labState.cellWallBroken
+        ? `<rect x="24" y="20" width="192" height="140" rx="26" fill="#F7FEE7" stroke="#65A30D" stroke-width="8"/>`
+        : (labState.filteredCleanly ? '' : `<path d="M26 42 L26 26 Q26 20 45 20 M195 20 Q214 20 214 45 M214 135 Q214 160 188 160 M48 160 Q26 160 26 135" fill="none" stroke="#84CC16" stroke-width="6" stroke-linecap="round" stroke-dasharray="18 14"/>`);
+      if (labState.cellWallBroken) microStatus = labState.filteredCleanly ? '細胞壁殘渣已濾除' : '細胞壁已破裂';
+
+      let membranesSVG = !labState.membranesBroken
+        ? `<rect x="38" y="34" width="164" height="112" rx="20" fill="#FEFCE8" stroke="#F59E0B" stroke-width="3"/><ellipse cx="120" cy="90" rx="54" ry="40" fill="#F3E8FF" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="6 3"/>`
+        : `<ellipse cx="120" cy="90" rx="60" ry="44" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 12" opacity="0.45"/>`;
+      if (labState.membranesBroken) microStatus = labState.filteredCleanly ? '已過濾殘渣，染色質游離' : '細胞膜與核膜溶解';
+
+      let dnaAndProteinSVG = '';
+      if (labState.alcoholAdded && labState.cellWallBroken && labState.membranesBroken) {
+        if (labState.usedAlcohol75) {
+          microStatus = '含水過多，DNA 難以凝聚';
+          dnaAndProteinSVG = `
+            <path d="M72 86 Q95 76 120 86 T168 86" stroke="#FB7185" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+            <text x="120" y="135" font-size="13" font-weight="900" fill="#E11D48" text-anchor="middle">75% 酒精含水量高</text>
+          `;
+        } else if (labState.diluteSaltTrap || !labState.proteinDigested) {
+          microStatus = 'DNA 與蛋白質糾結沉澱';
+          dnaAndProteinSVG = `
+            <path d="M75 85 Q95 60 120 88 Q145 115 165 85" stroke="#E11D48" stroke-width="4" fill="none"/>
+            <circle cx="96" cy="86" r="10" fill="#C084FC" stroke="#7E22CE" stroke-width="2"/>
+            <circle cx="136" cy="88" r="10" fill="#C084FC" stroke="#7E22CE" stroke-width="2"/>
+          `;
+        } else {
+          microStatus = '多條 DNA 纏繞凝聚！';
+          dnaAndProteinSVG = `
+            <path d="M68 82 Q95 58 120 86 Q145 112 172 82" stroke="#E11D48" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M68 96 Q95 118 120 92 Q145 66 172 96" stroke="#FB7185" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          `;
+        }
+      } else if (labState.diluteSaltTrap) {
+        microStatus = '0.14M 低鹽，DNA 結塊沉澱';
+        dnaAndProteinSVG = `
+          <circle cx="120" cy="92" r="24" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2.5"/>
+          <path d="M104 92 Q120 74 136 92 Q120 110 104 92" stroke="#E11D48" stroke-width="3.5" fill="none"/>
+        `;
+      } else if (labState.proteinDigested) {
+        microStatus = '蛋白質水解，DNA 游離';
+        dnaAndProteinSVG = `
+          <path d="M65 80 Q85 65 105 80 T145 80 T175 80" stroke="#E11D48" stroke-width="3.5" fill="none"/>
+          <path d="M65 90 Q85 105 105 90 T145 90 T175 90" stroke="#FB7185" stroke-width="3.5" fill="none"/>
+          <circle cx="80" cy="128" r="3" fill="#C084FC"/><circle cx="150" cy="130" r="3" fill="#C084FC"/>
+        `;
+      } else if (labState.dnaSeparated) {
+        microStatus = 'Na⁺ 包覆，DNA/蛋白分離';
+        dnaAndProteinSVG = `
+          <path d="M72 68 Q92 56 112 68 T152 68" stroke="#E11D48" stroke-width="3.5" fill="none"/>
+          <circle cx="90" cy="60" r="7" fill="#38BDF8"/><text x="90" y="63" font-size="7" fill="#FFF" font-weight="900" text-anchor="middle">Na⁺</text>
+          <circle cx="136" cy="60" r="7" fill="#38BDF8"/><text x="136" y="63" font-size="7" fill="#FFF" font-weight="900" text-anchor="middle">Na⁺</text>
+          <circle cx="96" cy="118" r="9" fill="#C084FC" stroke="#7E22CE" stroke-width="2"/>
+          <circle cx="142" cy="118" r="9" fill="#C084FC" stroke="#7E22CE" stroke-width="2"/>
+        `;
+      } else {
+        dnaAndProteinSVG = `
+          <circle cx="102" cy="90" r="12" fill="#C084FC" stroke="#7E22CE" stroke-width="2"/>
+          <circle cx="138" cy="90" r="12" fill="#C084FC" stroke="#7E22CE" stroke-width="2"/>
+          <path d="M84 90 Q102 68 120 90 Q138 112 156 90" stroke="#E11D48" stroke-width="3.5" fill="none"/>
+          <path d="M84 90 Q102 112 120 90 Q138 68 156 90" stroke="#FB7185" stroke-width="3.5" fill="none"/>
+        `;
+      }
+
+      let errorEffectSVG = '';
+      if (labState.lastEffect === 'bounce-wall') {
+        microStatus = '泡泡被細胞壁彈開！';
+        errorEffectSVG = `<g class="animate-bounce-off"><circle cx="18" cy="70" r="9" fill="#7DD3FC"/></g>`;
+      } else if (labState.lastEffect === 'blocked-salt') {
+        microStatus = 'Na⁺ 無法進入細胞！';
+        errorEffectSVG = `<g class="animate-bounce-off"><circle cx="16" cy="95" r="9" fill="#38BDF8"/></g>`;
+      }
+
+      badge.textContent = microStatus;
+      container.innerHTML = `
+        <svg viewBox="0 0 240 180" class="w-full max-w-[128px] h-24">
+          ${cellWallSVG}
+          ${membranesSVG}
+          ${dnaAndProteinSVG}
+          ${errorEffectSVG}
+        </svg>
+      `;
+    }
+
+    function openReportModal() {
+      playSound('click');
+      let yieldStars = 0, purityStars = 0, title = '', subtitle = '', analysis = '', mood = 'happy';
+
+      if (!labState.alcoholAdded) {
+        title = '實驗尚未完成！';
+        subtitle = '缺少最後一步：95% 冰酒精';
+        analysis = '尚未加入 95% 冰酒精，DNA 仍溶解在水溶液中，肉眼看不到白色絲狀物。';
+        mood = 'surprised';
+      } else if (labState.dnaLostInFilter) {
+        yieldStars = 0; purityStars = 1;
+        title = '萃取失敗：DNA 留在濾渣中';
+        subtitle = '過濾時機錯誤！';
+        analysis = '在尚未破壁破膜，或誤用 0.14M 稀釋食鹽水使 DNA 沉澱的狀態下就進行過濾，導致 DNA 被截留在紗布濾渣中，濾液裡幾乎沒有 DNA。';
+        mood = 'worried';
+      } else if (!labState.cellWallBroken || !labState.membranesBroken) {
+        yieldStars = 1; purityStars = 1;
+        title = '萃取失敗：無絲狀物';
+        subtitle = 'DNA 仍被鎖在細胞內';
+        analysis = '未先破壞細胞壁或溶解細胞膜與核膜，染色質無法釋出，加入酒精無法萃取出 DNA。';
+        mood = 'worried';
+      } else if (labState.usedAlcohol75) {
+        yieldStars = 1; purityStars = labState.proteinDigested ? 3 : 1;
+        title = '析出失敗：誤用 75% 酒精';
+        subtitle = '75% 酒精含水量過高！';
+        analysis = '75% 室溫酒精常用於殺菌消毒，因含水量較高且未低溫冰鎮，DNA 仍多半溶解在水中，幾乎無法凝聚析出。應改用「95% 冰酒精」。';
+        mood = 'worried';
+      } else if (labState.diluteSaltTrap) {
+        yieldStars = 2; purityStars = 2;
+        title = '產量偏低：誤用稀釋食鹽水';
+        subtitle = 'DNA 在 0.14M 食鹽水中溶解度最低';
+        analysis = '未改用 5M 濃食鹽水，導致 DNA 在 0.14M 稀釋食鹽水中溶解度最低而沉澱，無法順利與組蛋白分離並均勻溶於水溶液。';
+        mood = 'surprised';
+      } else if (!labState.proteinDigested) {
+        yieldStars = labState.dnaDamaged ? 3 : 4;
+        purityStars = labState.proteinPartial ? 2 : 1;
+        title = '純度偏低：混濁雜質團塊';
+        subtitle = 'DNA 與蛋白質糾結沉澱';
+        analysis = '未依序以 5M 濃食鹽水分離並以鳳梨酵素水解蛋白質，導致大量蛋白質與 DNA 一起沉澱。';
+        mood = 'surprised';
+      } else {
+        yieldStars = labState.dnaDamaged ? 4 : 5;
+        purityStars = 5;
+        title = labState.dnaDamaged ? '萃取成功（DNA 略短）' : '完美萃取！潔白絲狀 DNA 🎉';
+        subtitle = labState.filteredCleanly ? '成功避開陷阱＋過濾澄清滿分通關！' : '成功避開所有陷阱試劑！';
+        analysis = (labState.dnaDamaged
+          ? '步驟順序正確，但重複攪打將部分長鏈 DNA 打斷成短片段，析出物較細碎。'
+          : '完全掌握高中生物標準流程：破壁 → 破膜 → 5M 濃食鹽水鹽溶 → 鳳梨酵素分解蛋白質 → 95% 冰酒精分層析出！')
+          + (labState.filteredCleanly ? ' 且在正確時機過濾果肉殘渣，讓濾液更澄清。' : '');
+        mood = 'cool';
+      }
+
+      document.getElementById('report-mascot').innerHTML = getMascotSVG(mood);
+      document.getElementById('report-title').textContent = title;
+      document.getElementById('report-subtitle').textContent = subtitle;
+      document.getElementById('report-yield-stars').textContent = '⭐'.repeat(yieldStars) + '☆'.repeat(5 - yieldStars);
+      document.getElementById('report-purity-stars').textContent = '⭐'.repeat(purityStars) + '☆'.repeat(5 - purityStars);
+      document.getElementById('report-analysis').textContent = analysis;
+
+      const userStepsEl = document.getElementById('report-user-steps');
+      userStepsEl.innerHTML = labState.stepsHistory.length === 0
+        ? '<li class="text-gray-400">尚未操作</li>'
+        : labState.stepsHistory.map((s, i) => `<li>${i + 1}. ${s.emoji} ${s.shortName}</li>`).join('');
+
+      const modal = document.getElementById('report-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReportModal() {
+      const modal = document.getElementById('report-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 5. 高中學測／分科測驗 20 題偵探挑戰題庫（含歷屆真題，選項平均分布）
+    // =========================================================================
+    const BASE_QUIZ_DATA = [
+      {
+        id: 1,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '選材與染色體套數',
+        question: '為何常選用市售奇異果進行 DNA 粗萃取，而非選用人類成熟紅血球或木質化程度高的老葉？',
+        options: [
+          '奇異果多為育種多倍體，單一細胞 DNA 含量較高且細胞壁軟薄',
+          '奇異果不含細胞壁，可省去物理研磨步驟',
+          '成熟人類紅血球體積過小，但細胞核內 DNA 濃度極高不易分離',
+          '奇異果細胞內不含蛋白質，可大幅提高萃取純度'
+        ],
+        correct: [0],
+        explanation: '正確答案為 (A)。市售奇異果多為育種多倍體（DNA 含量高）且細胞壁軟薄易破壞。(B) 奇異果是植物，仍具細胞壁；(C) 哺乳類成熟紅血球「無細胞核」；(D) 所有真核細胞染色質皆含組蛋白等蛋白質。'
+      },
+      {
+        id: 2,
+        type: 'single',
+        typeLabel: '單選題',
+        source: '🏛️ 115年學測自然 第33題',
+        tag: '粗萃取產物與分子性質',
+        question: '在粗萃取奇異果 DNA 的實驗中，以果汁機打碎果實，依序加入清潔劑、食鹽水和新鮮鳳梨汁，分別攪拌之。接著，以過濾法去雜質，加酒精於濾液中。最後，濾液和酒精的交界處會出現含 DNA 的棉絮狀物質。若對此棉絮狀物質做後續處理，則理論上何者正確？',
+        options: [
+          '經染色後會緊密纏繞成棍棒狀，呈現類似在細胞內的染色體樣態',
+          '經水解處理後會產生核苷酸',
+          '加入胺基酸並水浴於 35°C 會產生蛋白質',
+          '置於生理食鹽水中會產生 RNA',
+          '與草莓萃取的 DNA 混合會形成完全互補之雙股 DNA'
+        ],
+        correct: [1],
+        explanation: '正確答案為 (B)（115 年學測自然真題，答對率 59%）。DNA 是由去氧核糖核苷酸聚合而成的大分子，經水解處理後會產生核苷酸。(A) 染色體棍棒狀構造需靠組蛋白等蛋白質纏繞，萃取過程已將其分離水解；(C)(D) 轉錄與轉譯需酵素、核糖體與能量，單靠胺基酸或食鹽水無法進行；(E) 不同物種鹼基序列不同，無法完全互補。'
+      },
+      {
+        id: 3,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '鹽濃度與 DNA 溶解度陷阱',
+        question: '課本實驗使用 5M 濃食鹽水，若某組同學不慎誤用「0.14M 生理食鹽水」替代，在過濾取得濾液後再進行後續步驟，最可能觀察到什麼結果與原因？',
+        options: [
+          '析出量大幅增加，因 0.14M 食鹽水最接近細胞等張濃度，DNA 最穩定',
+          '洗碗精會在 0.14M 食鹽水中失效，導致核膜無法溶解',
+          '幾乎無法在濾液中萃取出 DNA，因 DNA 在約 0.14M 食鹽水中溶解度最低而沉澱，過濾時被留在濾渣中',
+          '鳳梨酵素會因滲透壓過低而立即變性'
+        ],
+        correct: [2],
+        explanation: '正確答案為 (C)。這是高中生物經典陷阱！DNA 在高濃度食鹽水（如 2M~5M）中溶解度高（鹽溶），但在約 0.14M 食鹽水中溶解度最低而會沉澱析出，因此過濾時 DNA 會被截留在濾渣中，濾液裡幾乎沒有 DNA。'
+      },
+      {
+        id: 4,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '過濾操作與濾液判讀',
+        question: '以紗布過濾加入洗碗精、濃食鹽水與鳳梨汁後的奇異果泥時，關於留在紗布上的「濾渣」與流入燒杯的「濾液」，下列敘述何者正確？',
+        options: [
+          '大部分 DNA 已溶於 5M 濃食鹽水並通過紗布進入濾液，後續應取濾液加入冰酒精',
+          'DNA 分子極長無法通過紗布孔洞，故應收集紗布上的濾渣來加入冰酒精',
+          '濾液中僅含有純化後的細胞核 DNA，不含任何鹽類、糖類與色素',
+          '過濾步驟可將磷脂雙層膜完全阻擋並自動破壞核膜'
+        ],
+        correct: [0],
+        explanation: '正確答案為 (A)。在 5M 濃食鹽水中 DNA 呈溶解狀態，可隨水溶液通過紗布進入「濾液」，而較大的細胞壁殘渣與未打碎果肉會被留在紗布上。(C) 濾液仍含鹽類、水溶性色素、多醣與 RNA 等物質。'
+      },
+      {
+        id: 5,
+        type: 'multi',
+        typeLabel: '多選題（應選 3 項）',
+        source: '🏛️ 109年大考中心試辦自然 第25題',
+        tag: 'DNA 粗萃取綜合原理',
+        question: '下列有關 DNA 粗萃取的敘述，哪些正確？（應選 3 項）',
+        options: [
+          '加入洗碗精（界面活性劑），可以破壞細胞膜、核膜，使染色體釋出',
+          '濃食鹽水可使 DNA 析出',
+          '鳳梨或木瓜中的酵素可以分解染色體的蛋白質',
+          '利用人工合成的蛋白酶可以取代鳳梨或木瓜',
+          '加入酒精的目的是使 DNA 脫水而析出'
+        ],
+        correct: [0, 2, 3],
+        explanation: '正確答案為 (A)(C)(D)（109 年大考中心試辦考試自然真題）。(B) 濃食鹽水的功能是使 DNA 與蛋白質分離並「溶解」，而非析出；(E) 加入酒精是利用「DNA 不溶於酒精」的溶解度差異使其沉澱析出，並非發生化學「脫水」反應！'
+      },
+      {
+        id: 6,
+        type: 'single',
+        typeLabel: '單選題',
+        source: '🏛️ 106年指考生物 第44題',
+        tag: '酵素替代試劑',
+        question: '在 DNA 粗萃取實驗中，下列何者可以取代實驗所使用的嫩精或是鳳梨汁？',
+        options: [
+          '果糖',
+          '蛋白質水解酵素',
+          'RNA 水解酵素',
+          '福馬林'
+        ],
+        correct: [1],
+        explanation: '正確答案為 (B)（106 年指考生物真題）。嫩精（含木瓜酵素）與新鮮鳳梨汁（含鳳梨酵素）的主要成分皆為「蛋白質水解酵素」，用以分解與 DNA 分離後的雜質蛋白質。'
+      },
+      {
+        id: 7,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '界面活性劑與操作細節',
+        question: '步驟 2 加入洗碗精後，教師特別提醒「應輕柔攪拌，切勿劇烈震盪」，關於洗碗精的功能與此提醒的原因，下列敘述何者正確？',
+        options: [
+          '洗碗精為強鹼，劇烈震盪會使 DNA 雙股氫鍵完全斷裂',
+          '洗碗精能水解纖維素細胞壁，劇烈震盪會讓細胞壁碎片混入酒精層',
+          '洗碗精為兩性界面活性劑，可瓦解磷脂雙層膜；劇烈震盪會產生大量氣泡並以機械剪力打斷長鏈 DNA',
+          '洗碗精可取代 5M 食鹽水，使 DNA 與組蛋白直接分離'
+        ],
+        correct: [2],
+        explanation: '正確答案為 (C)。洗碗精屬兩性界面活性劑（親水端＋親油端），可溶解由磷脂雙層構成的細胞膜與核膜；劇烈震盪會產生過多泡沫干擾後續分層，且強烈機械剪力易將長鏈 DNA 打斷。'
+      },
+      {
+        id: 8,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '步驟 3 與步驟 4 的先後邏輯',
+        question: '在標準流程中，會先加入「5M 濃食鹽水」再加入「新鮮鳳梨汁」，這樣安排的主要生化邏輯為何？',
+        options: [
+          '濃食鹽水提供大量 Na⁺ 干擾 DNA 與帶正電蛋白質（如組蛋白）的靜電引力使其分離，讓後續的蛋白質分解酵素更易接觸並分解游離蛋白質',
+          '鳳梨酵素只在 5M 濃食鹽水環境下才能產生泡沫',
+          '先加鳳梨汁會把洗碗精分解掉，所以必須先加食鹽水保護洗碗精',
+          '濃食鹽水可先將蛋白質沉澱析出，鳳梨汁再將沉澱物染成白色'
+        ],
+        correct: [0],
+        explanation: '正確答案為 (A)。真核細胞的 DNA（帶負電）緊密纏繞在組蛋白（帶正電）上，先以高濃度 Na⁺ 屏蔽電荷、削弱靜電引力使兩者解離後，鳳梨酵素才能更有效率地接觸並水解游離出來的蛋白質。'
+      },
+      {
+        id: 9,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '物理破壞的雙面刃',
+        question: '小明心想「果汁機打越久，細胞壁破得越徹底，DNA 產量一定最高」，於是高速連續攪打了 5 分鐘，結果最後析出的白色物質呈現細碎絮狀、難以用玻璃棒捲起，最合理的原因為何？',
+        options: [
+          '攪打時間過長使奇異果的澱粉全部轉化為酒精',
+          '攪打過久會使 Na⁺ 離子揮發，導致 DNA 無法溶解',
+          '果汁機葉片會將 DNA 中的去氧核糖轉變為核糖',
+          '強烈機械剪力與馬達升溫將極長的 DNA 分子打斷成短片段，使其不易纏繞成長絲狀'
+        ],
+        correct: [3],
+        explanation: '正確答案為 (D)。DNA 是極長且纖細的高分子聚合物，高速攪打過久所產生的強烈機械剪力與馬達發熱，會將 DNA 扯斷成極短的片段，析出時就只能呈現細碎絮狀而無法捲起。'
+      },
+      {
+        id: 10,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '酵素活性與替代材料',
+        question: '若實驗室臨時缺少新鮮鳳梨汁，小華改用「市售經高溫殺菌的罐頭鳳梨汁」取代，對實驗最可能造成何種影響？',
+        options: [
+          '效果完全相同，因鳳梨中的酸味物質才是分解蛋白質的主因',
+          '效果更好，因罐頭糖漿能增加溶液密度，加速 DNA 析出',
+          '無法有效分解蛋白質，因高溫殺菌已使蛋白質分解酵素變性失活，導致粗萃取物雜質較多',
+          '會導致 DNA 完全分解，最終完全看不到白色絲狀物'
+        ],
+        correct: [2],
+        explanation: '正確答案為 (C)。鳳梨汁分解蛋白質的主角是「鳳梨酵素（蛋白質分解酵素）」，其本質為蛋白質，經罐頭高溫殺菌後立體結構已遭破壞而變性失活，無法分解雜質蛋白質。'
+      },
+      {
+        id: 11,
+        type: 'multi',
+        typeLabel: '多選題（應選 2 項）',
+        tag: '步驟遺漏推論',
+        question: '某組同學在實驗過程中「漏加了洗碗精」，其餘步驟（攪碎、加 5M 濃食鹽水、加新鮮鳳梨汁、緩加 95% 冰酒精）皆照常執行。關於該組實驗的推論，下列哪些正確？',
+        options: [
+          '細胞壁雖已被果汁機破壞，但細胞膜與核膜仍大致完整，多數染色質無法釋出',
+          '鳳梨汁中的酵素可代替洗碗精完整溶解磷脂雙層膜，故結果不受影響',
+          '5M 濃食鹽水可讓動物細胞破裂，因此也能輕易溶解奇異果的核膜',
+          '最後在酒精交界處幾乎觀察不到明顯的白色絲狀物',
+          '改用室溫酒精即可補救漏加洗碗精的問題'
+        ],
+        correct: [0, 3],
+        explanation: '正確答案為 (A)(D)。漏加洗碗精會使磷脂雙層膜（細胞膜、核膜）無法溶解，染色質被困在核內，最終幾乎看不到白色絲狀物。(B) 蛋白酶無法水解磷脂；(C) 高張食鹽水會使細胞失水皺縮而非破裂。'
+      },
+      {
+        id: 12,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '95% 冰酒精的作用機制',
+        question: '步驟 5 要求沿試管壁緩慢加入「95% 冰酒精」，而非直接倒入「室溫 75% 酒精」，下列科學解釋何者最完整且正確？',
+        options: [
+          '95% 酒精具極強氧化力，可將 DNA 氧化為白色沉澱',
+          'DNA 不溶於酒精；高濃度低溫酒精可進一步降低 DNA 溶解度、減緩分子熱運動與水解酵素活性，緩慢加入可利用密度差形成分層使 DNA 集中析出',
+          '75% 酒精水分較少，會導致 DNA 脫水斷裂而無法觀察',
+          '冰酒精的密度大於水，緩慢加入是為了讓酒精沉到底部把 DNA 往上推'
+        ],
+        correct: [1],
+        explanation: '正確答案為 (B)。DNA 不溶於酒精，95% 冰酒精含水量更低且低溫可降低溶解度與分子熱運動、抑制 DNase 活性。(C) 75% 酒精含水量較多；(D) 酒精密度約 0.79 g/cm³「小於」水，故會浮在上層。'
+      },
+      {
+        id: 13,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: 'DNA 與組蛋白的電荷特性',
+        question: '從分子電荷的角度分析，為什麼 5M 濃食鹽水中的 Na⁺ 離子能幫助 DNA 與蛋白質分離？',
+        options: [
+          'DNA 骨架因含氮鹼基帶正電，易與食鹽水中的 Cl⁻ 結合而溶解',
+          '組蛋白帶負電，會與 DNA 產生靜電排斥，故不需食鹽水即可自動分離',
+          'Na⁺ 可與 DNA 形成共價鍵，直接將雙股 DNA 切割成單股',
+          'DNA 磷酸根骨架帶負電，高濃度 Na⁺ 可中和並屏蔽負電荷，削弱 DNA 與帶正電蛋白質間的靜電引力'
+        ],
+        correct: [3],
+        explanation: '正確答案為 (D)。DNA 雙股骨架上的磷酸基在生理 pH 下帶負電，會與帶正電的組蛋白因靜電引力緊密結合；加入大量 Na⁺ 可覆蓋磷酸根並屏蔽電荷，削弱兩者間的吸引力。'
+      },
+      {
+        id: 14,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '低溫操作與 DNase 抑制',
+        question: '進行 DNA 萃取時常建議將酒精預先冰鎮，且部分標準流程會將萃取液置於冰浴中操作。除了降低 DNA 溶解度外，低溫環境的另一項重要生化考量為何？',
+        options: [
+          '降低細胞破裂後釋出的 DNA 水解酵素（DNase）活性，避免 DNA 被分解成短片段',
+          '低溫可大幅提高鳳梨酵素的催化速率，使蛋白質在 1 秒內完全分解',
+          '奇異果 DNA 在 25°C 以上就會發生雙股完全變性分開',
+          '低溫能使酒精密度大於水溶液，方便從試管底部抽出 DNA'
+        ],
+        correct: [0],
+        explanation: '正確答案為 (A)。細胞破裂時除了釋出 DNA，也會釋出細胞內的 DNA 水解酵素（DNase），低溫環境可顯著抑制 DNase 活性，保護長鏈 DNA 不被降解。(B) 低溫通常會減緩酵素速率；(C) DNA 變性溫度遠高於 25°C。'
+      },
+      {
+        id: 15,
+        type: 'multi',
+        typeLabel: '多選題（應選 3 項）',
+        tag: '「粗萃取」的本質與產物分析',
+        question: '關於本實驗最後在交界處析出的白色絲狀物，下列敘述哪些正確？',
+        options: [
+          '肉眼可見的絲狀物是數以百萬計條 DNA 分子纏繞聚集而成，並非單一 DNA 分子',
+          '若要確認這團白色絲狀物是否為純 DNA，只要用一般光學顯微鏡 400 倍即可清楚看見雙股螺旋結構',
+          '其中不僅含有細胞核 DNA，也混有來自粒線體與葉綠體的 DNA',
+          '只要把鳳梨汁加倍，就能直接得到可用於定序的 100% 純化單股 DNA',
+          '由於簡易試劑無法完全移除細胞內所有其他物質，產物中常混雜 RNA、多醣類與殘留蛋白質'
+        ],
+        correct: [0, 2, 4],
+        explanation: '正確答案為 (A)(C)(E)。粗萃取物是多條 DNA（含核、粒線體、葉綠體 DNA）與 RNA、多醣類、殘留蛋白質的混合物。(B) DNA 雙股螺旋直徑僅約 2 nm，一般光學顯微鏡無法看見；(D) 鳳梨汁無法去除 RNA 與多醣類，且 DNA 仍為雙股。'
+      },
+      {
+        id: 16,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '步驟 1 與步驟 2 順序錯置',
+        question: '若某位同學將步驟 1 與步驟 2 順序顛倒，先對切塊的奇異果直接加入洗碗精，在尚未用果汁機攪碎前，洗碗精幾乎無法有效釋出細胞核內的 DNA，最主要原因為何？',
+        options: [
+          '洗碗精會先被奇異果果皮氧化而失去活性',
+          '整塊果肉溫度過低，界面活性劑無法溶解於水',
+          '植物細胞外圍具堅硬的纖維素細胞壁阻隔，界面活性劑難以直接接觸內層的細胞膜與核膜',
+          '未攪碎時奇異果細胞尚未進行有絲分裂，細胞內沒有 DNA'
+        ],
+        correct: [2],
+        explanation: '正確答案為 (C)。洗碗精（界面活性劑）只能瓦解由脂質構成的細胞膜與核膜，無法分解由纖維素構成的植物細胞壁，因此必須先用機械力（果汁機攪碎）打破細胞壁。'
+      },
+      {
+        id: 17,
+        type: 'multi',
+        typeLabel: '多選題（應選 3 項）',
+        tag: '綜合實驗異常診斷',
+        question: '某班級進行奇異果 DNA 粗萃取，下列哪些操作失誤最可能導致試管交界處「完全找不到」白色絲狀物？',
+        options: [
+          '忘記加入鳳梨汁，但其他四個步驟皆正確操作',
+          '過濾果泥後，誤把留在紗布上的「濾渣」拿去加冰酒精，而把「濾液」倒掉',
+          '將新鮮鳳梨汁換成等量含有木瓜酵素的嫩精溶液',
+          '步驟 2 完全忘記加入洗碗精',
+          '加入 95% 冰酒精後用力上下顛倒劇烈搖勻，破壞分層且使析出物被打碎分散'
+        ],
+        correct: [1, 3, 4],
+        explanation: '正確答案為 (B)(D)(E)。(B) DNA 溶在 5M 食鹽水「濾液」中，倒掉濾液就沒 DNA 了；(D) 沒加洗碗精無法破膜釋出 DNA；(E) 劇烈搖勻會破壞分層並打散析出物。(A) 漏加鳳梨汁仍會有含蛋白質雜質的白色團塊析出；(C) 嫩精含蛋白酶，為合理替代品。'
+      },
+      {
+        id: 18,
+        type: 'single',
+        typeLabel: '單選題',
+        tag: '動植物細胞選材比較',
+        question: '若將實驗材料改為「新鮮動物肝臟組織」或「人類口腔黏膜細胞」取代奇異果進行 DNA 粗萃取，下列敘述何者最合理？',
+        options: [
+          '動物細胞不含核膜，因此可完全省略洗碗精步驟',
+          '動物細胞的 DNA 溶於 95% 酒精，因此必須改用蒸餾水析出',
+          '動物細胞不含組蛋白，因此不需加入 5M 濃食鹽水與鳳梨汁',
+          '動物細胞無細胞壁，較不需強力機械破壁，但仍須使用界面活性劑破壞細胞膜與核膜'
+        ],
+        correct: [3],
+        explanation: '正確答案為 (D)。動物細胞沒有細胞壁，因此不需要強力機械破壁（口腔黏膜細胞甚至可直接用清潔劑破膜）；但動物細胞同樣屬於真核細胞，仍具磷脂雙層的細胞膜與核膜，且染色質含組蛋白，故洗碗精、食鹽水、蛋白酶與冰酒精步驟皆適用。'
+      },
+      {
+        id: 19,
+        type: 'multi',
+        typeLabel: '多選題（應選 2 項）',
+        tag: '探究與實作・變因設計',
+        question: '小琳設計三組奇異果 DNA 粗萃取實驗，其餘條件皆相同，僅步驟 4 分別加入：甲組「新鮮鳳梨汁」、乙組「煮沸冷卻後的鳳梨汁」、丙組「等量蒸餾水」。下列推論哪些正確？',
+        options: [
+          '本實驗的操作變因為 95% 冰酒精的溫度',
+          '乙組因經煮沸滅菌，析出的 DNA 純度會是三組中最高',
+          '丙組為對照組，用來確認不加蛋白酶時 DNA 析出物的雜質狀況',
+          '甲組與乙組都不會出現白色沉澱物',
+          '比較甲、乙兩組結果，可驗證高溫是否會破壞鳳梨汁中分解蛋白質的酵素活性'
+        ],
+        correct: [2, 4],
+        explanation: '正確答案為 (C)(E)。本實驗的操作變因為「步驟 4 所加入的液體種類／酵素活性狀態」。(C) 丙組加蒸餾水作為對照組；(E) 甲、乙兩組差異在於是否經過煮沸，可檢驗高溫對鳳梨蛋白酶活性的影響。(B) 煮沸會使酵素變性失活，純度反而比甲組差。'
+      },
+      {
+        id: 20,
+        type: 'multi',
+        typeLabel: '多選題（應選 3 項）',
+        tag: '跨章節整合・核酸構造',
+        question: '關於從奇異果粗萃取出的 DNA 分子，其化學組成與特性的敘述，下列哪些正確？',
+        options: [
+          '基本組成單位為去氧核糖核苷酸，由磷酸基、去氧核糖與含氮鹼基構成',
+          '其含氮鹼基組成中，腺嘌呤（A）與尿嘧啶（U）的數量相等',
+          '粗萃取出的 DNA 分子已失去遺傳密碼，所含鹼基種類只剩 A 與 T',
+          '雙股 DNA 分子中，嘌呤（A＋G）的總數理論上等於嘧啶（T＋C）的總數',
+          '因粗萃取產物常混有 RNA 與殘留蛋白質，若進行成分分析可能同時測得核糖與胺基酸'
+        ],
+        correct: [0, 3, 4],
+        explanation: '正確答案為 (A)(D)(E)。(A) DNA 單體為去氧核糖核苷酸；(D) 依據查加夫法則（Chargaff\'s rule），雙股 DNA 中 A＝T、G＝C，故 A＋G＝T＋C；(E) 粗萃取物常混雜 RNA（含核糖）與殘留蛋白質（含胺基酸）。(B) DNA 不含尿嘧啶（U），而是含胸腺嘧啶（T）。'
+      }
+    ];
+
+    let quizList = [];
+    let currentQuizIdx = 0;
+    let selectedOptions = [];
+    let quizSubmitted = false;
+    let quizResults = []; // { q, userSelected, isCorrect }
+
+    function initQuiz(shuffle = false) {
+      quizList = shuffle ? [...BASE_QUIZ_DATA].sort(() => Math.random() - 0.5) : [...BASE_QUIZ_DATA];
+      currentQuizIdx = 0;
+      selectedOptions = [];
+      quizSubmitted = false;
+      quizResults = [];
+      updateDetectiveBadge();
+      renderQuiz();
+    }
+
+    function updateDetectiveBadge() {
+      const done = quizResults.length;
+      const badge = document.getElementById('nav-detective-badge');
+      badge.textContent = `${done}/${quizList.length}`;
+      badge.className = `absolute top-0.5 right-3 px-1.5 py-0.5 rounded-full text-white text-[9px] font-black leading-none shadow-sm ${done === quizList.length ? 'bg-kiwi-500' : 'bg-rose-500'}`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const progressText = document.getElementById('quiz-progress-text');
+
+      if (currentQuizIdx >= quizList.length) {
+        progressText.textContent = `完成！`;
+        renderScorecard(container);
+        return;
+      }
+
+      progressText.textContent = `${currentQuizIdx + 1} / ${quizList.length}`;
+      const q = quizList[currentQuizIdx];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      container.innerHTML = `
+        <div class="kawaii-card p-4 bg-white space-y-3.5 animate-pop">
+          <!-- 題型與考點標籤 -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${q.source ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-rose-100 text-rose-700 border border-rose-200">${q.source}</span>` : ''}
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${q.type === 'multi' ? 'bg-purple-100 text-purple-700' : 'bg-sky-100 text-sky-700'}">
+              ${q.typeLabel}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+              考點：${q.tag}
+            </span>
+          </div>
+
+          <!-- 題目敘述 -->
+          <h3 class="text-sm font-black text-gray-800 leading-relaxed">
+            Q${currentQuizIdx + 1}. ${q.question}
+          </h3>
+
+          <!-- 選項列表 -->
+          <div class="space-y-2">
+            ${q.options.map((opt, idx) => {
+              const isSelected = selectedOptions.includes(idx);
+              const isCorrectOpt = q.correct.includes(idx);
+              let stateClass = 'border-gray-200 bg-white text-gray-700';
+
+              if (!quizSubmitted) {
+                if (isSelected) stateClass = 'border-kiwi-500 bg-kiwi-50 text-kiwi-800 ring-2 ring-kiwi-200';
+              } else {
+                if (isCorrectOpt) stateClass = 'border-kiwi-500 bg-kiwi-100 text-kiwi-900';
+                else if (isSelected && !isCorrectOpt) stateClass = 'border-rose-400 bg-rose-50 text-rose-800';
+                else stateClass = 'border-gray-100 bg-gray-50 text-gray-400';
+              }
+
+              return `
+                <button
+                  type="button"
+                  ${quizSubmitted ? 'disabled' : ''}
+                  onclick="toggleQuizOption(${idx})"
+                  class="kawaii-btn w-full text-left p-3 rounded-xl border-2 text-xs font-bold leading-relaxed flex items-start gap-2.5 transition-all ${stateClass}"
+                >
+                  <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black shrink-0 mt-0.5 ${isSelected && !quizSubmitted ? 'bg-kiwi-500 text-white' : 'bg-gray-100 text-gray-600'}">
+                    ${letters[idx]}
+                  </span>
+                  <span class="flex-1">${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- 送出按鈕或詳解區 -->
+          ${!quizSubmitted ? `
+            <button
+              type="button"
+              onclick="submitQuizAnswer()"
+              ${selectedOptions.length === 0 ? 'disabled' : ''}
+              class="kawaii-btn w-full py-3 rounded-xl font-black text-sm transition-all ${selectedOptions.length > 0 ? 'bg-kiwi-500 hover:bg-kiwi-600 text-white shadow-[0_4px_0_#4d7c0f]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}"
+            >
+              ${selectedOptions.length > 0 ? '確認作答 ✓' : (q.type === 'multi' ? '請先點選多個選項' : '請先點選一個選項')}
+            </button>
+          ` : `
+            <div class="rounded-xl p-3.5 border-2 animate-pop ${quizResults[quizResults.length - 1].isCorrect ? 'bg-kiwi-50 border-kiwi-300' : 'bg-rose-50 border-rose-200'} space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-black ${quizResults[quizResults.length - 1].isCorrect ? 'text-kiwi-700' : 'text-rose-700'}">
+                  ${quizResults[quizResults.length - 1].isCorrect ? '🎉 答對了！觀念超扎實！' : '💡 差一點點！來看高中生物詳解：'}
+                </span>
+              </div>
+              <p class="text-xs text-gray-700 font-medium leading-relaxed">${q.explanation}</p>
+              <button onclick="nextQuizQuestion()" class="kawaii-btn w-full py-2.5 rounded-xl bg-kiwi-500 hover:bg-kiwi-600 text-white font-black text-xs shadow-[0_3px_0_#4d7c0f]">
+                ${currentQuizIdx + 1 === quizList.length ? '查看偵探成績單 🏆' : '下一題 👉'}
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function toggleQuizOption(idx) {
+      if (quizSubmitted) return;
+      playSound('click');
+      const q = quizList[currentQuizIdx];
+      if (q.type === 'single') {
+        selectedOptions = [idx];
+      } else {
+        if (selectedOptions.includes(idx)) {
+          selectedOptions = selectedOptions.filter(i => i !== idx);
+        } else {
+          selectedOptions.push(idx);
+        }
+      }
+      renderQuiz();
+    }
+
+    function submitQuizAnswer() {
+      if (quizSubmitted || selectedOptions.length === 0) return;
+      const q = quizList[currentQuizIdx];
+      const sortedUser = [...selectedOptions].sort((a, b) => a - b);
+      const sortedCorrect = [...q.correct].sort((a, b) => a - b);
+      const isCorrect = sortedUser.length === sortedCorrect.length && sortedUser.every((v, i) => v === sortedCorrect[i]);
+
+      quizSubmitted = true;
+      quizResults.push({ q, userSelected: sortedUser, isCorrect });
+      updateDetectiveBadge();
+      playSound(isCorrect ? 'success' : 'error');
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      playSound('click');
+      currentQuizIdx++;
+      selectedOptions = [];
+      quizSubmitted = false;
+      renderQuiz();
+      document.querySelector('main').scrollTop = 0;
+    }
+
+    // 成績單與錯題複習（適合手機截圖交作業）
+    function renderScorecard(container) {
+      playSound('success');
+      const totalQ = quizList.length;
+      const correctCount = quizResults.filter(r => r.isCorrect).length;
+      const score = Math.round((correctCount / totalQ) * 100);
+      const wrongList = quizResults.filter(r => !r.isCorrect);
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      let badgeTitle = '實驗室特訓中 🧪';
+      let badgeColor = 'bg-amber-100 text-amber-800 border-amber-300';
+      let mood = 'surprised';
+
+      if (score >= 90) {
+        badgeTitle = '分科頂標・DNA 萃取宗師 🏆';
+        badgeColor = 'bg-kiwi-100 text-kiwi-800 border-kiwi-400';
+        mood = 'cool';
+      } else if (score >= 70) {
+        badgeTitle = '學測前標・資深實驗偵探 🕵️';
+        badgeColor = 'bg-sky-100 text-sky-800 border-sky-300';
+        mood = 'excited';
+      }
+
+      container.innerHTML = `
+        <div class="space-y-3.5 animate-pop">
+          <!-- 截圖友善成績單卡片 -->
+          <div class="kawaii-card p-5 bg-gradient-to-b from-kiwi-50 via-white to-sunsoft/40 text-center space-y-3 border-kiwi-300">
+            <div class="text-[11px] font-black text-gray-400 tracking-widest">HIGH SCHOOL BIOLOGY REPORT</div>
+            <h3 class="text-lg font-black text-gray-800">奇異果 DNA 偵探成績單</h3>
+            <div class="w-24 h-24 mx-auto animate-float">${getMascotSVG(mood)}</div>
+
+            <div class="inline-block px-3.5 py-1 rounded-full border-2 font-black text-xs ${badgeColor}">
+              ${badgeTitle}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="bg-white rounded-2xl p-3 border-2 border-kiwi-200">
+                <div class="text-[11px] font-bold text-gray-400">總分（滿分 100）</div>
+                <div class="text-3xl font-black text-kiwi-600">${score}</div>
+              </div>
+              <div class="bg-white rounded-2xl p-3 border-2 border-sky-200">
+                <div class="text-[11px] font-bold text-gray-400">答對題數</div>
+                <div class="text-3xl font-black text-sky-600">${correctCount}<span class="text-base text-gray-400">/${totalQ}</span></div>
+              </div>
+            </div>
+
+            <p class="text-[11px] font-bold text-gray-400">📸 本畫面可直接手機截圖作為作業證明</p>
+          </div>
+
+          <!-- 只看錯題詳解（摺疊清單） -->
+          <div class="kawaii-card overflow-hidden">
+            <button onclick="toggleAccordion('wrong-review-list')" class="w-full px-4 py-3 flex items-center justify-between bg-rose-50/70 text-left">
+              <span class="text-xs font-black text-rose-700">📝 只看錯題詳解（共 ${wrongList.length} 題）</span>
+              <span id="wrong-review-list-arrow" class="text-rose-500 font-black text-xs transition-transform">▼</span>
+            </button>
+            <div id="wrong-review-list" class="p-3.5 space-y-3 border-t border-rose-100">
+              ${wrongList.length === 0 ? `
+                <p class="text-xs font-bold text-kiwi-700 text-center py-2">🎉 太神啦！${totalQ} 題全對，完全沒有錯題！</p>
+              ` : wrongList.map(item => `
+                <div class="bg-gray-50 rounded-xl p-3 border border-gray-200 space-y-1.5">
+                  <div class="text-[11px] font-black text-rose-600">考點：${item.q.tag}（${item.q.typeLabel}）</div>
+                  <div class="text-xs font-black text-gray-800">${item.q.question}</div>
+                  <div class="text-[11px] font-bold text-gray-500">
+                    你的答案：<span class="text-rose-600">${item.userSelected.map(i => letters[i]).join(', ')}</span> ｜
+                    正確答案：<span class="text-kiwi-700">${item.q.correct.map(i => letters[i]).join(', ')}</span>
+                  </div>
+                  <p class="text-xs text-gray-700 leading-relaxed font-medium bg-white p-2 rounded-lg border border-gray-100">${item.q.explanation}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 重新挑戰按鈕 -->
+          <button onclick="initQuiz(true)" class="kawaii-btn w-full py-3 rounded-2xl bg-kiwi-500 hover:bg-kiwi-600 text-white font-black text-sm shadow-[0_4px_0_#4d7c0f]">
+            🔀 重新挑戰（隨機打亂題序）
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 初始化應用程式
+    // =========================================================================
+    window.onload = function () {
+      document.getElementById('header-mascot').innerHTML = getMascotSVG('happy');
+      document.getElementById('detective-mascot').innerHTML = getMascotSVG('detective');
+      initLabState();
+      renderClassroom();
+      shuffleTools();
+      updateLabUI();
+      initQuiz(false);
+      switchTab('lab');
+    };
+  </script>
+</body>
+</html>
